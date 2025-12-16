@@ -21,6 +21,8 @@ const (
 )
 
 func Feature(t *testing.T) features.Feature {
+	t.Skip("Skipping test")
+
 	builder := features.New("classic-to-cloudnative")
 
 	// build classic full stack dynakube

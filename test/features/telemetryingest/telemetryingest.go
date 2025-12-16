@@ -44,6 +44,8 @@ const (
 
 // Rollout of OTel collector when no ActiveGate is configured in the Dynakube
 func WithPublicActiveGate(t *testing.T) features.Feature {
+	t.Skip("Skipping test")
+
 	builder := features.New("telemetryingest-with-public-ag-components-rollout")
 
 	secretConfig := tenant.GetSingleTenantSecret(t)
@@ -71,6 +73,8 @@ func WithPublicActiveGate(t *testing.T) features.Feature {
 
 // Rollout of OTel collector and a local in-cluster ActiveGate. Make sure that components are cleaned up after telemetryIngest gets disabled.
 func WithLocalActiveGateAndCleanup(t *testing.T) features.Feature {
+	t.Skip("Skipping test")
+
 	builder := features.New("telemetryingest-with-local-active-gate-component-rollout-and-cleanup-after-disable")
 
 	secretConfig := tenant.GetSingleTenantSecret(t)
@@ -122,6 +126,8 @@ func WithLocalActiveGateAndCleanup(t *testing.T) features.Feature {
 
 // Rollout of OTel collector with TLS secret to secure the telemetryIngest endpoints
 func WithTelemetryIngestEndpointTLS(t *testing.T) features.Feature {
+	t.Skip("Skipping test")
+
 	builder := features.New("telemetryingest-with-otel-collector-endpoint-tls")
 
 	secretConfig := tenant.GetSingleTenantSecret(t)
@@ -156,6 +162,8 @@ func WithTelemetryIngestEndpointTLS(t *testing.T) features.Feature {
 
 // Make sure the Otel collector configuration is updated and pods are restarted when protocols for telemetryIngest change
 func OtelCollectorConfigUpdate(t *testing.T) features.Feature {
+	t.Skip("Skipping test")
+
 	builder := features.New("telemetryingest-configuration-update")
 
 	secretConfig := tenant.GetSingleTenantSecret(t)

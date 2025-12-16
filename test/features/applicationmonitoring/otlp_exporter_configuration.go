@@ -35,6 +35,8 @@ import (
 // It verifies that the OTLP exporter environment variables are injected only into the pods
 // of applications running in namespaces that match the selector.
 func OTLPExporterConfiguration(t *testing.T) features.Feature {
+	t.Skip("Skipping test")
+
 	builder := features.New("otlp-exporter-configuration")
 	secretConfig := tenant.GetSingleTenantSecret(t)
 

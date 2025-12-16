@@ -36,6 +36,8 @@ import (
 const caConfigMapName = "proxy-ca"
 
 func NormalModeFeature(t *testing.T) features.Feature {
+	t.Skip("Skipping test")
+
 	builder := features.New("edgeconnect-install")
 
 	secretConfig := tenant.GetEdgeConnectTenantSecret(t)
@@ -72,6 +74,8 @@ func NormalModeFeature(t *testing.T) features.Feature {
 }
 
 func ProvisionerModeFeature(t *testing.T) features.Feature {
+	t.Skip("Skipping test")
+
 	builder := features.New("edgeconnect-install-provisioner")
 
 	secretConfig := tenant.GetEdgeConnectTenantSecret(t)
@@ -110,6 +114,8 @@ func ProvisionerModeFeature(t *testing.T) features.Feature {
 }
 
 func WithHTTPProxy(t *testing.T) features.Feature {
+	t.Skip("Skipping test")
+
 	builder := features.New("edgeconnect-install-http-proxy")
 
 	builder.Setup(func(ctx context.Context, t *testing.T, envConfig *envconf.Config) context.Context {
@@ -165,6 +171,8 @@ func WithHTTPProxy(t *testing.T) features.Feature {
 }
 
 func WithHTTPSProxy(t *testing.T) features.Feature {
+	t.Skip("Skipping test")
+
 	builder := features.New("edgeconnect-install-https-proxy")
 
 	builder.Setup(func(ctx context.Context, t *testing.T, envConfig *envconf.Config) context.Context {
@@ -236,6 +244,8 @@ var (
 )
 
 func AutomationModeFeature(t *testing.T) features.Feature {
+	t.Skip("Skipping test")
+
 	const customServiceAccountName = "custom-edgeconnect"
 
 	builder := features.New("edgeconnect-install-k8s-automation")

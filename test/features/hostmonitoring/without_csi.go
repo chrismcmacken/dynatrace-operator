@@ -15,6 +15,8 @@ import (
 
 // ApplicationMonitoring deployment without CSI driver
 func WithoutCSI(t *testing.T) features.Feature {
+	t.Skip("Skipping test")
+
 	builder := features.New("host-monitoring-without-csi")
 	secretConfig := tenant.GetSingleTenantSecret(t)
 

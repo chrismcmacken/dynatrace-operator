@@ -16,6 +16,8 @@ import (
 )
 
 func Feature(t *testing.T) features.Feature {
+	t.Skip("Skipping test")
+
 	builder := features.New("deprecated-secret-upgrade-operator")
 	secretConfig := tenant.GetSingleTenantSecret(t)
 

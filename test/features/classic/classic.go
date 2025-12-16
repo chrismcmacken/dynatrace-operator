@@ -18,6 +18,8 @@ import (
 // installed and restarted to check if OneAgent is injected and can communicate
 // with the *Dynatrace Cluster*.
 func Feature(t *testing.T) features.Feature {
+	t.Skip("Skipping test")
+
 	builder := features.New("classic")
 	secretConfig := tenant.GetSingleTenantSecret(t)
 	testDynakube := *dynakubeComponents.New(

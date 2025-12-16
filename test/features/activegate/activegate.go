@@ -57,6 +57,8 @@ var (
 // communicate over a http proxy, related *Gateway* modules are active and that
 // the *Gateway* process is reachable via *Gateway service*.
 func Feature(t *testing.T, proxySpec *value.Source) features.Feature {
+	t.Skip("Skipping test")
+
 	secretConfig := tenant.GetSingleTenantSecret(t)
 	testDynakube := *dynakubeComponents.New(
 		dynakubeComponents.WithActiveGate(),

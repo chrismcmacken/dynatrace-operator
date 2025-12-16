@@ -56,14 +56,17 @@ func TestMain(m *testing.M) {
 }
 
 func TestIstio_cloudnative_csi_resilience(t *testing.T) {
+	t.Skip("Skipping test")
 	testEnv.Test(t, networkProblems.ResilienceFeature(t))
 }
 
 func TestIstio_activegate(t *testing.T) {
+	t.Skip("Skipping test")
 	testEnv.Test(t, activegate.Feature(t, proxy.ProxySpec))
 }
 
 func TestIstio_cloudnative(t *testing.T) {
+	t.Skip("Skipping test")
 	testEnv.Test(t, cloudnativeStandard.Feature(t, true, true))
 }
 

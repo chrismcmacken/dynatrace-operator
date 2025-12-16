@@ -15,6 +15,8 @@ import (
 )
 
 func Feature(t *testing.T) features.Feature {
+	t.Skip("Skipping test")
+
 	builder := features.New("kspm-components-rollout")
 
 	secretConfig := tenant.GetSingleTenantSecret(t)

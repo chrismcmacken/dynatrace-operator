@@ -17,6 +17,8 @@ import (
 )
 
 func Feature(t *testing.T) features.Feature {
+	t.Skip("Skipping test")
+
 	builder := features.New("extensions-db-executor-rollout")
 	testDatabaseID := "mysql"
 

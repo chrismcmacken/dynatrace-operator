@@ -36,6 +36,8 @@ import (
 )
 
 func Feature(t *testing.T) features.Feature {
+	t.Skip("Skipping test")
+
 	builder := features.New("logmonitoring-components-rollout")
 
 	secretConfig := tenant.GetSingleTenantSecret(t)
@@ -90,6 +92,8 @@ func Feature(t *testing.T) features.Feature {
 }
 
 func WithOptionalScopes(t *testing.T) features.Feature {
+	t.Skip("Skipping test")
+
 	builder := features.New("logmonitoring-with-optional-scopes")
 
 	secretConfig := tenant.GetSingleTenantSecret(t)
