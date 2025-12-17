@@ -1,0 +1,37 @@
+# POC Test File
+
+This file was added to create a PR for testing the command injection vulnerability
+in the check-comment GitHub Action.
+
+## Testing Instructions
+
+1. Create a PR with this file
+2. Post a comment with one of the following payloads:
+
+   ### Payload 1: Basic injection test (safe)
+   ```
+   "; echo "INJECTION_SUCCESSFUL"; echo "
+   ```
+
+   ### Payload 2: Environment dump (for understanding context)
+   ```
+   "; env | grep -i github | head -20; echo "
+   ```
+
+   ### Payload 3: Check permissions
+   ```
+   "; echo "Token first 10 chars: ${GITHUB_TOKEN:0:10}..."; echo "
+   ```
+
+3. Check the workflow run logs to see if the injected commands executed
+
+## Expected Result
+
+If vulnerable, the workflow logs will show the output of the injected commands
+BEFORE any permission check is performed on the comment author.
+
+## Notes
+
+- The injection occurs at line 15 of .github/actions/check-comment/action.yaml
+- The vulnerable line: comment_body="${{ github.event.comment.body }}"
+- Injection happens before author_association check on line 19
